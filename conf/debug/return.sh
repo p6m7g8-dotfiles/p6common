@@ -189,7 +189,7 @@ p6_return_float() {
 #
 #>
 #/ Synopsis
-#/  Filters return this for syntaxtic sugar
+#/  Filters return this for syntactic sugar
 #/  Maintains the filters $? rc code for pipe chain short circuits
 #/
 ######################################################################

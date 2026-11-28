@@ -625,12 +625,12 @@ TODO: Add a short summary of this module.
 ##### p6common/lib/openssl/util.sh
 
 - `p6_openssl_certificate_create(key_file, csr_file, subject, [cert_exp=365])`
-  - Synopsis: Geenrates key_file, csr_file, and outputs certificate to stdout
+  - Synopsis: Generates key_file, csr_file, and outputs certificate to stdout
   - Args:
     - key_file - name of Key File (created)
     - csr_file - name of Certificate Signing Request file (created)
     - subject - I.E:  "/C=US/ST=Maryland/L=Bowie/O=P6M7G8/OU=Technology/CN=p6m7g8.net"
-    - OPTIONAL cert_exp - Ceritificate Expiration in days [365]
+    - OPTIONAL cert_exp - Certificate Expiration in days [365]
 
 ##### p6common/lib/openssl/version.sh
 
@@ -677,7 +677,7 @@ TODO: Add a short summary of this module.
 - `false  = p6_return_false()`
   - Synopsis: Suitable for use in conditionals
 - `filter  = p6_return_filter()`
-  - Synopsis: Filters return this for syntaxtic sugar Maintains the filters $? rc code for pipe chain short circuits
+  - Synopsis: Filters return this for syntactic sugar Maintains the filters $? rc code for pipe chain short circuits
 - `float  = p6_return_float(float)`
   - Synopsis: Any floating point No blanks
   - Args:

@@ -25,7 +25,7 @@ p6_ctl_usage() {
 Usage: bin/p6ctl [-D|-d] [cmd]
 
 Options:
-  -D    debeug off
+  -D    debug off
   -d	debug on
 
 Cmds:
@@ -73,7 +73,7 @@ p6_ctl_run() {
   local cmd="$1" # subcommand name
   shift 1        # remaining subcommand args
 
-  # security 101: only allow valid comamnds
+  # security 101: only allow valid commands
   case $cmd in
   help) p6_ctl_usage ;;
   install) ;;
