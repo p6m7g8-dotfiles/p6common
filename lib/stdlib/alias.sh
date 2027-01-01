@@ -28,9 +28,11 @@ p6_alias__debug() {
 #  Args:
 #	dir - directory path
 #
+#  Environment:	 cd
 #>
 #/ Synopsis
 #/    Create cd aliases for each subdirectory of a dir.
+#/    The alias name is $cd (default: cd) followed by the subdirectory name.
 ######################################################################
 p6_alias_cd_dirs() {
     local dir="$1" # directory path
@@ -40,7 +42,7 @@ p6_alias_cd_dirs() {
     if p6_dir_exists "$dir"; then
         local d
         for d in $(p6_dirs_list "$dir"); do
-            p6_alias "$cd$d" "cd $dir/$d"
+            p6_alias "${cd:-cd}$d" "cd $dir/$d"
         done
     else
         p6_alias__debug "cd_dirs(): $dir DNE"
