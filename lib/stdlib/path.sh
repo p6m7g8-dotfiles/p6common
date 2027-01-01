@@ -43,7 +43,10 @@ p6_path_if() {
     local where="${2:-append}" # append or prepend
 
     if p6_dir_exists "$dir"; then
-      if p6_string_eq "$where" "prepend"; then
+      if p6_string_blank "$PATH"; then
+        # an empty entry would put the current directory on PATH
+        PATH="$dir"
+      elif p6_string_eq "$where" "prepend"; then
         PATH=$(p6_string_prepend "$PATH" "$dir" ":")
       else
         PATH=$(p6_string_append "$PATH" "$dir" ":")
@@ -72,14 +75,14 @@ p6_path_default() {
 
     # shellcheck disable=SC2123 # intentional: PATH is rebuilt from scratch below
     PATH=
-    path_if $HOME/bin
-    path_if /opt/X11/bin
-    path_if /usr/local/bin
-    path_if /usr/local/sbin
-    path_if /usr/bin
-    path_if /usr/sbin
-    path_if /bin
-    path_if /sbin
+    p6_path_if $HOME/bin
+    p6_path_if /opt/X11/bin
+    p6_path_if /usr/local/bin
+    p6_path_if /usr/local/sbin
+    p6_path_if /usr/bin
+    p6_path_if /usr/sbin
+    p6_path_if /bin
+    p6_path_if /sbin
 
     p6_path__debug "default(): $PATH"
 
