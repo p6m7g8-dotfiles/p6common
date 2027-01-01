@@ -650,9 +650,6 @@ TODO: Add a short summary of this module.
 
 ##### p6common/init.zsh
 
-- `p6df::modules::p6common::gha::ModuleDeps(module)`
-  - Args:
-    - module
 - `p6df::modules::p6common::init(_module, dir)`
   - Args:
     - _module
