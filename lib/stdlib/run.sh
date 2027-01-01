@@ -135,7 +135,7 @@ p6_run_retry() {
     local i=1
     while true; do
         local _status=$($func "$@") # status from callback invocation
-        # shellcheck disable=SC2091 # known retry bug (t/run.sh skips it); behavior kept
+        # shellcheck disable=SC2091 # intentional: the stop callback prints the command (true|false) that decides
         if $($stop "$_status" "$@"); then
             break
         fi
@@ -143,7 +143,7 @@ p6_run_retry() {
         i=$(p6_retry_delay_doubling "$i")
     done
 
-    p6_return_code_as_code "$status"
+    p6_return_code_as_code "$_status"
 }
 
 ######################################################################
