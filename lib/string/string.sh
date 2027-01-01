@@ -93,7 +93,7 @@ p6_string_eq() {
     local val="$2" # right-hand string
 
     local rv
-    if [ x"$str" = x"$val" ]; then
+    if [ "$str" = "$val" ]; then
         rv=$P6_TRUE
     else
         rv=$P6_FALSE
@@ -529,6 +529,7 @@ p6_string_prepend() {
 p6_string_lc() {
     local str="$1" # input string
 
+    # shellcheck disable=SC2021 # keeps the ASCII ranges; brackets map to themselves, [:upper:] would follow the locale
     local str_lc=$(p6_echo "$str" | tr '[A-Z]' '[a-z]')
 
     p6_string__debug "lc(): [$str] -> [$str_lc]"
@@ -554,6 +555,7 @@ p6_string_lc() {
 p6_string_uc() {
     local str="$1" # input string
 
+    # shellcheck disable=SC2021 # keeps the ASCII ranges; brackets map to themselves, [:upper:] would follow the locale
     local str_uc=$(p6_echo "$str" | tr '[a-z]' '[A-Z]')
 
     p6_string__debug "uc(): [$str] -> [$str_uc]"

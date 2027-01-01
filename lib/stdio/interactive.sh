@@ -32,10 +32,10 @@ p6_int__debug() {
 ######################################################################
 p6_int_confirm_ask() {
 
-    while [ : ]; do
+    while true; do
         p6_msg "Are you sure Y/n?: \c"
         local answer
-        read answer
+        read -r answer
 
         p6_string_eq_any "$answer" "Y" "n" && break
     done
@@ -68,7 +68,7 @@ p6_int_password_read() {
 
     local PASSWORD
     stty -echo
-    read PASSWORD
+    read -r PASSWORD
     stty echo
 
     p6_return_str "$PASSWORD"

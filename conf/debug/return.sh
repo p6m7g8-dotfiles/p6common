@@ -473,7 +473,7 @@ p6_return_code__validate() {
         ;;
     esac
 
-    if [ $rc -lt 0 -o $rc -gt 255 ]; then
+    if [ $rc -lt 0 ] || [ $rc -gt 255 ]; then
         p6_die "$P6_EXIT_ARGS" "[$rc] is < 0 or > 255"
     fi
 

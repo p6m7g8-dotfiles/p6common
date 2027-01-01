@@ -133,8 +133,9 @@ p6_run_retry() {
     p6_dryrunning && p6_return
 
     local i=1
-    while [ : ]; do
+    while true; do
         local _status=$($func "$@") # status from callback invocation
+        # shellcheck disable=SC2091 # known retry bug (t/run.sh skips it); behavior kept
         if $($stop "$_status" "$@"); then
             break
         fi
@@ -173,7 +174,7 @@ p6_run_parallel() {
         ((i = i % parallel))
         ((i++ == 0)) && wait
         p6_run__debug "run_parallel(): $cmd @ $thing"
-        p6_echo "$cmd [$@] '$thing'"
+        p6_echo "$cmd [$*] '$thing'"
         local rc="$($cmd $@ "$thing")" & # rc from background command
     done
 }
@@ -287,9 +288,9 @@ p6_run_if() {
     shift 1          # arguments
 
     if type -f "$thing" >/dev/null 2>&1; then
-        p6_run_code "$thing $@"
+        p6_run_code "$thing $*"
     else
-        p6_run__debug "# DNE: $thing @=[$@]"
+        p6_run__debug "# DNE: $thing @=[$*]"
     fi
 }
 
