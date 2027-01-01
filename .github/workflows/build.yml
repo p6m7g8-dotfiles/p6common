@@ -25,4 +25,4 @@ jobs:
         uses: p6m7g8-actions/p6-dotfiles-build@main
         with:
           gh_token: ${{ secrets.GITHUB_TOKEN }}
-          shellcheck: false
+          credential_check: enforce
