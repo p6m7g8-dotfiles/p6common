@@ -5,7 +5,7 @@ main() {
     . ../p6common/lib/_bootstrap.sh
     p6_bootstrap "../p6common"
 
-    p6_test_setup "40"
+    p6_test_setup "42"
 
     p6_test_start "p6_run__debug"
     (
@@ -44,7 +44,15 @@ main() {
 
     p6_test_start "p6_run_retry"
     (
-        p6_test_skip "retry logic uses unset status" "p6_run_retry"
+        # func prints the status to return; stop prints true|false; delay stubbed out
+        p6_test_run "p6_retry_delay_doubling() { echo 1; }; f() { echo 7; }; s() { echo true; }; p6_run_retry s x f"
+        p6_test_assert_run_rc "retry: returns func status" 7
+
+        p6_test_run "p6_retry_delay_doubling() { echo 1; }; f() { echo 0; }; s() { echo true; }; p6_run_retry s x f"
+        p6_test_assert_run_rc "retry: returns 0 status" 0
+
+        p6_test_run "p6_retry_delay_doubling() { echo 1; }; n=\$(mktemp); f() { echo x >>\$n; wc -l <\$n | tr -d ' '; }; s() { if [ \$1 -ge 3 ]; then echo true; else echo false; fi; }; p6_run_retry s x f; rc=\$?; rm -f \$n; (exit \$rc)"
+        p6_test_assert_run_rc "retry: returns last status after retries" 3
     )
     p6_test_finish
 
