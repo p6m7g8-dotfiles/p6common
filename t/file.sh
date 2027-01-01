@@ -166,6 +166,23 @@ b"
     )
     p6_test_finish
 
+    p6_test_start "p6_file_symlink: idempotent"
+    (
+        p6_test_run "mkdir realdir; p6_file_symlink realdir dirlink; p6_file_symlink realdir dirlink; ls realdir"
+        p6_test_assert_run_rc "symlink dir twice: rc" 0
+        p6_test_assert_file_not_exists "dirlink/realdir" "symlink: no nested self link"
+        p6_test_assert_blank "$(ls realdir)" "symlink: target dir unpolluted"
+
+        p6_test_run "echo a > a.txt; echo b > b.txt; ln -s a.txt sw; p6_file_symlink b.txt sw; readlink sw"
+        p6_test_assert_run_ok "symlink elsewhere replaced" 0 "b.txt"
+
+        p6_test_run "mkdir keepdir; echo x > keepdir/f; echo y > keepfile; p6_file_symlink a.txt keepdir; echo rc1=\$?; p6_file_symlink a.txt keepfile; echo rc2=\$?; test ! -L keepdir && test ! -L keepfile && cat keepdir/f keepfile"
+        p6_test_assert_contains "$(p6_test_run_stdout)" "rc1=1" "symlink: real dir skipped"
+        p6_test_assert_contains "$(p6_test_run_stdout)" "rc2=1" "symlink: real file skipped"
+        p6_test_assert_contains "$(p6_test_run_stderr)" "not a symlink" "symlink: warns"
+    )
+    p6_test_finish
+
     p6_test_start "p6_file_cascade"
     (
         p6_test_run "echo ok > tool; p6_file_cascade tool '' ."

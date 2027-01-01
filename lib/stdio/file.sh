@@ -488,15 +488,32 @@ p6_file_ma_sync() {
 #
 #>
 #/ Synopsis
-#/    Create a symbolic link.
+#/    Create a symbolic link, idempotently.
+#/    A link already pointing at the target is left alone, a link pointing
+#/    elsewhere is replaced (without following it), and a missing path is
+#/    created.  A real file or directory is never touched: a warning is
+#/    printed and the function returns false.
 ######################################################################
 p6_file_symlink() {
     local to="$1"   # link target
     local from="$2" # link path
 
     p6_file__debug "symlink(): $to -> $from"
-    p6_log "ln -s $to $from"
-    ln -s $to $from
+
+    if [ -L "$from" ]; then
+        if [ "$(readlink "$from")" = "$to" ]; then
+            p6_file__debug "symlink(): $from already -> $to"
+            p6_return_true
+            return
+        fi
+    elif [ -e "$from" ]; then
+        p6_error "p6_file_symlink(): $from exists and is not a symlink, skipping"
+        p6_return_false
+        return
+    fi
+
+    p6_log "ln -sfn $to $from"
+    ln -sfn "$to" "$from"
 
     p6_return_void
 }
