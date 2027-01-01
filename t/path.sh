@@ -5,7 +5,7 @@ main() {
     . ../p6common/lib/_bootstrap.sh
     p6_bootstrap "../p6common"
 
-    p6_test_setup "18"
+    p6_test_setup "21"
 
     p6_test_start "p6_path__debug"
     (
@@ -23,13 +23,16 @@ main() {
         p6_test_assert_run_rc "dne: rc" 1
         p6_test_assert_eq "$(p6_test_run_stdout)" "/bin:/usr/bin" "dne: PATH unchanged"
         p6_test_assert_blank "$(p6_test_run_stderr)" "dne: stderr blank"
+
+		p6_test_run "PATH=; p6_path_if /bin; rc=\$?; printf %s \"\$PATH\"; (exit \$rc)"
+		p6_test_assert_run_ok "empty PATH: no leading separator" 0 "/bin"
     )
     p6_test_finish
 
     p6_test_start "p6_path_default"
     (
-		p6_test_run "path_if() { p6_path_if \"\$@\"; }; p6_path_default"
-        p6_test_assert_run_ok "default"
+		p6_test_run "PATH=/nowhere; p6_path_default; rc=\$?; case \$PATH in /*:/bin:/sbin) echo ok ;; *) echo \"bad:\$PATH\" ;; esac; (exit \$rc)"
+        p6_test_assert_run_ok "default: no caller path_if needed" 0 "ok"
     )
     p6_test_finish
 
