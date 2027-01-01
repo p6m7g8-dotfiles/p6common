@@ -11,7 +11,7 @@
 ######################################################################
 p6_pgs() {
 
-	find . -type f | xargs perl -pi -e "s,$1,$2,g"
+	find . -type f -print0 | xargs -0 perl -pi -e "s,$1,$2,g"
 
 	p6_return_void
 }

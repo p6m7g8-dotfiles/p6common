@@ -25,7 +25,7 @@ p6_verbose() {
 
         case $level in
         [0-9]*)
-            if [ $P6_VERBOSE -ne 0 ] && [ \( $level -gt $P6_VERBOSE -o $level -eq $P6_VERBOSE \) ]; then
+            if [ $P6_VERBOSE -ne 0 ] && { [ $level -gt $P6_VERBOSE ] || [ $level -eq $P6_VERBOSE ]; }; then
                 p6_msg "$@"
             fi
             ;;

@@ -155,7 +155,7 @@ p6__header() {
         i=$(($i + 1))
     done
 
-    p6_msg "$h> $@"
+    p6_msg "$h> $*"
 
     p6_return_void
 }

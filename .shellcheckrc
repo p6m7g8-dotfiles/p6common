@@ -1,0 +1,32 @@
+# ShellCheck policy for p6m7g8-dotfiles (zsh sources, checked as bash).
+# ShellCheck has no zsh dialect. Only zsh false positives and style only
+# codes are disabled here, each with its reason; real findings are fixed in
+# the code, one off exceptions use a line level directive with a reason.
+# CI (p6-shell-lint) also passes -e SC1091,SC2016,SC2034,SC2155,SC3043.
+shell=bash
+
+# zsh does not word split or glob unquoted parameters; adding quotes would
+# change zsh empty argument elision.
+disable=SC2086,SC2068
+
+# zsh: $arr expands every element; arr=($var) and for f in $dir/* do not split.
+disable=SC2128,SC2206,SC2231
+
+# zsh parameter expansion syntax bash lacks: (flags), nesting, ${$(cmd)}.
+disable=SC2296,SC2297,SC2298,SC2299,SC2300,SC2301
+
+# zsh: $(echo $x) is the idiom that forces IFS splitting of a parameter.
+disable=SC2116
+
+# zsh joins $@ with a space in a scalar assignment (lists travel as strings).
+disable=SC2124
+
+# Globals and dynamically scoped locals are set in other sourced files.
+disable=SC2153,SC2154
+
+# Modules and libraries are sourced from computed paths by design.
+disable=SC1090
+
+# Style only; $x and x inside $(( )) differ in zsh (textual substitution
+# versus recursive evaluation), so the rewrite is not behavior neutral.
+disable=SC2004

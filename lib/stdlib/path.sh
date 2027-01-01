@@ -70,6 +70,7 @@ p6_path_default() {
 
     p6_path__debug "default(): unset"
 
+    # shellcheck disable=SC2123 # intentional: PATH is rebuilt from scratch below
     PATH=
     path_if $HOME/bin
     path_if /opt/X11/bin

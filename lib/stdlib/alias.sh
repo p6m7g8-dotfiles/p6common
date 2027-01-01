@@ -71,6 +71,7 @@ p6_alias() {
 
     if p6_string_blank_NOT "$to"; then
         if p6_string_blank_NOT "$from"; then
+            # shellcheck disable=SC2139 # intentional: the alias body is fixed at definition
             alias $from="$to"
         fi
     fi

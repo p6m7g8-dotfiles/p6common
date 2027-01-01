@@ -133,8 +133,8 @@ p6_dir_list_recursive() {
 
     local descendants=$(
         find $dir \
-            -type f |
-            xargs
+            -type f -print0 |
+            xargs -0
     )
 
     p6_dir__debug "list_recursive(): $descendants"
@@ -299,6 +299,7 @@ p6_dir_cd() {
 
     p6_dir__debug "cd(): cd $dir"
     p6_log "cd $dir"
+    # shellcheck disable=SC2164 # void contract kept; a failing cd already reports itself
     cd $dir
 
     p6_return_void

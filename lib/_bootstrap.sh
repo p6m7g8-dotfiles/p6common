@@ -19,6 +19,7 @@ p6_bootstrap() {
   local islocal="${2:-}"                                     # unused flag for local bootstrap
 
   local file
+  # shellcheck disable=SC2044 # lib paths have no whitespace; a while read loop would source with stdin redirected
   for file in $(find -L "$dir/lib" -type f -a \( -name "*.sh" -o -name "*.zsh" \)); do
     . "$file"
   done

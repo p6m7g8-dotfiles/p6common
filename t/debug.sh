@@ -125,7 +125,7 @@ main() {
 		p6_test_run "p6_dryrunning"
 		p6_test_assert_run_ok "default" "1"
 
-		P6_DRY_RUN= p6_test_run "p6_dryrunning"
+		P6_DRY_RUN='' p6_test_run "p6_dryrunning"
 		p6_test_assert_run_ok "undef P6_DRY_RUN" 1
 
 		P6_DRY_RUN=0 p6_test_run "p6_dryrunning"
