@@ -1157,6 +1157,10 @@ TODO: Add a short summary of this module.
   - Synopsis: Unset an exported environment variable.
   - Args:
     - var - variable name
+- `p6_env_unset_from_code(code)`
+  - Synopsis: Unset each variable assigned in a block of shell code.
+  - Args:
+    - code - shell code made of assignments, eg 'export A=1' or 'A=1; B="x y"'
 - `p6_env_list(glob)`
   - Synopsis: List environment variables, optionally filtered by a pattern.
   - Args:
