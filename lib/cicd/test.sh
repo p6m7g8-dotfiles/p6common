@@ -44,17 +44,3 @@ p6_cicd_tests_run() {
       p6_test_harness_tests_run "t"
     fi
 }
-
-######################################################################
-#<
-#
-# Function: p6_cicd_test_benchmark()
-#
-#>
-#/ Synopsis
-#/    Runs the test benchmark with the provided arguments.
-######################################################################
-p6_cicd_test_benchmark() {
-
-    p6_test_bench "$@"
-}
