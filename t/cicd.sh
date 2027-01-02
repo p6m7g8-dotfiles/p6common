@@ -5,7 +5,7 @@ main() {
     . ../p6common/lib/_bootstrap.sh
     p6_bootstrap "../p6common"
 
-    p6_test_setup "8"
+    p6_test_setup "7"
 
     p6_test_start "p6_cicd__debug"
     (
@@ -17,12 +17,6 @@ main() {
     p6_test_start "p6_cicd_tests_run"
     (
         p6_test_skip "requires build/test tooling" "p6_cicd_tests_run"
-    )
-    p6_test_finish
-
-    p6_test_start "p6_cicd_test_benchmark"
-    (
-        p6_test_skip "requires build/test tooling" "p6_cicd_test_benchmark"
     )
     p6_test_finish
 
